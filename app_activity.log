@@ -1,0 +1,26 @@
+2025-12-07 02:15:12 [INFO] src.api.main: 📩 طلب جديد من العميل: 6a856bee-a3d6-4752-b823-950960fe34fc
+2025-12-07 03:09:44 [INFO] src.api.main: 📩 طلب جديد من العميل: bd4b3fee-145c-47bb-8a7d-24dd36533584
+2025-12-07 03:11:03 [INFO] src.api.main: 📩 طلب جديد من العميل: bd4b3fee-145c-47bb-8a7d-24dd36533584
+2025-12-08 14:14:10 [INFO] src.api.main: 📩 طلب جديد من العميل: 858f7797-5f1f-4e57-813d-77273a7d157c
+2025-12-08 14:15:35 [INFO] src.api.main: 📩 طلب جديد من العميل: 858f7797-5f1f-4e57-813d-77273a7d157c
+2025-12-08 14:27:22 [INFO] src.api.main: 📩 طلب جديد من العميل: 9cba82a5-c9bb-42c5-8381-42803ed73599
+2025-12-08 14:27:58 [INFO] src.api.main: 📩 طلب جديد من العميل: 9cba82a5-c9bb-42c5-8381-42803ed73599
+2025-12-08 14:43:13 [INFO] src.api.main: 📩 طلب جديد من العميل: 9cba82a5-c9bb-42c5-8381-42803ed73599
+2025-12-08 14:48:02 [INFO] src.api.main: 📩 طلب جديد من العميل: 392f4ee9-e7ce-459d-94c6-fe0d25f5f14a
+2025-12-08 15:13:38 [INFO] src.api.main: 📩 طلب جديد من العميل: 392f4ee9-e7ce-459d-94c6-fe0d25f5f14a
+2025-12-08 15:48:59 [INFO] src.api.main: 📩 طلب جديد من العميل: 392f4ee9-e7ce-459d-94c6-fe0d25f5f14a
+2025-12-08 15:56:27 [INFO] src.api.main: 📩 طلب جديد من العميل: 94ca1067-3ac1-4e49-953e-1f9e8aa03994
+2025-12-08 15:58:35 [INFO] src.api.main: 📩 طلب جديد من العميل: 28a70d60-e4b8-478f-8d00-9347033ce82b
+2025-12-08 15:58:35 [INFO] src.api.main: 📂 تم حفظ الملف في: /home/mojahed-jamal/saudi_retail_agent/data/raw_uploads/test_data.csv
+2025-12-08 16:00:17 [INFO] src.api.main: 📩 طلب جديد من العميل: 28a70d60-e4b8-478f-8d00-9347033ce82b
+2025-12-08 16:13:20 [INFO] src.api.main: 📩 طلب جديد من العميل: 2b595447-493f-4d17-bb66-a0e0e845d4eb
+2025-12-08 16:22:58 [INFO] src.api.main: 📩 طلب جديد من العميل: 9bc9e528-fa90-46e4-95ac-6fd16c533d20
+2025-12-08 16:22:58 [INFO] src.api.main: 📂 تم حفظ الملف في: /home/mojahed-jamal/saudi_retail_agent/data/raw_uploads/test_data.csv
+2025-12-08 16:29:51 [INFO] src.api.main: 📩 طلب جديد من العميل: 9bc9e528-fa90-46e4-95ac-6fd16c533d20
+2025-12-08 16:30:41 [INFO] src.api.main: 📩 طلب جديد من العميل: 9bc9e528-fa90-46e4-95ac-6fd16c533d20
+2025-12-08 16:37:25 [INFO] src.api.main: 📩 طلب من: d61d7c0e-41b1-4160-ace1-f035bf5e14f8
+2025-12-08 16:37:25 [INFO] src.api.main: 📂 تم تحديث الملف للمستخدم: /home/mojahed-jamal/saudi_retail_agent/data/raw_uploads/test_data.csv
+2025-12-08 16:38:42 [INFO] src.api.main: 📩 طلب من: d61d7c0e-41b1-4160-ace1-f035bf5e14f8
+2025-12-08 16:41:32 [INFO] src.api.main: 📩 طلب من: 9f0e6eec-58b8-4ae2-b99d-fb651eff0b15
+2025-12-08 16:41:32 [INFO] src.api.main: 📂 تم تحديث الملف للمستخدم: /home/mojahed-jamal/saudi_retail_agent/data/raw_uploads/test_data.csv
+2025-12-08 16:42:22 [INFO] src.api.main: 📩 طلب من: 9f0e6eec-58b8-4ae2-b99d-fb651eff0b15

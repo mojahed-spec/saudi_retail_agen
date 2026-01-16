@@ -1,0 +1,101 @@
+order_date,product_name,amount_sar,status,city,customer_id
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_0
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_1
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_2
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_3
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_4
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_5
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_6
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_7
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_8
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_9
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_10
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_11
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_12
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_13
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_14
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_15
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_16
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_17
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_18
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_19
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_20
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_21
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_22
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_23
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_24
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_25
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_26
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_27
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_28
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_29
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_30
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_31
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_32
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_33
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_34
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_35
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_36
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_37
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_38
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_39
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_40
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_41
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_42
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_43
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_44
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_45
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_46
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_47
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_48
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_49
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_50
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_51
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_52
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_53
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_54
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_55
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_56
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_57
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_58
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_59
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_60
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_61
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_62
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_63
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_64
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_65
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_66
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_67
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_68
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_69
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_70
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_71
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_72
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_73
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_74
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_75
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_76
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_77
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_78
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_79
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_80
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_81
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_82
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_83
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_84
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_85
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_86
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_87
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_88
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_89
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_90
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_91
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_92
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_93
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_94
+2024-01-01,عباية كتان بيج,250.0,Returned,Riyadh,CUST_95
+2024-01-02,عباية كريب أسود,300.0,Completed,Jeddah,CUST_96
+2024-01-03,عباية كتان,250.0,Returned,Dammam,CUST_97
+2024-01-04,فروة شتوية,500.0,Completed,Abha,CUST_98
+2024-01-05,عباية حرير,600.0,Completed,Jizan,CUST_99

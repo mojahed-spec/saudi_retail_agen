@@ -1,0 +1,674 @@
+Early Bird Catches the Worm: Predicting Returns Even
+Before Purchase in Fashion E-commerce
+Sajan Kedia
+Myntra Designs, India
+sajan.kedia@myntra.com
+Manchit Madan
+Myntra Designs, India
+manchit.madan@myntra.com
+Sumit Borar
+Google, India
+sumitborar@gmail.com∗
+ABSTRACT
+With the rapid growth in fashion e-commerce and customer-
+friendly product return policies, the cost to handle returned
+products has become a signiﬁcant challenge. E-tailers incur
+huge losses in terms of reverse logistics costs, liquidation cost
+due to damaged returns or fraudulent behavior. Accurate
+prediction of product returns prior to order placement can
+be critical for companies. It can facilitate e-tailers to take
+preemptive measures even before the order is placed, hence
+reducing overall returns. Furthermore, ﬁnding return prob-
+ability for millions of customers at the cart page in real-time
+can be diﬃcult.
+To address this problem we propose a novel approach based
+on Deep Neural Network. Users’ taste & products’ latent
+hidden features were captured using product embeddings
+based on Bayesian Personalized Ranking (BPR). Another
+set of embeddings was used which captured users’ body
+shape and size by using skip-gram based model. The deep
+neural network incorporates these embeddings along with
+the engineered features to predict return probability. Using
+this return probability, several live experiments were con-
+ducted on one of the major fashion e-commerce platform in
+order to reduce overall returns (discussed in detail in Section
+5).
+Keywords
+Return Prediction, Fashion E-Commerce, Deep Neural Net-
+work, Matrix Factorization, Bayesian Personalized Ranking,
+Skip-Gram
+1.
+INTRODUCTION
+E-commerce sector is the fastest growing sector, with an ex-
+pectation to reach $4 trillion by 20201. In today’s compet-
+itive market, to increase customer experience, most compa-
+nies are coming up with hassle-free return policies [1]. Cus-
+tomers are usually allowed a return within a month or a sim-
+ilar time period. This policy [2] has improved customer en-
+gagement, revenue, purchase rate, customer experience, and
+repeat buying behavior. However, with the promise of easy
+returns also comes the inevitable high return rate. Stud-
+∗Work done while at Myntra
+1https://www.huffingtonpost.com/michael-lazar/
+retailers-people-want-eas_b_12759542.html
+ies have shown that one-third online orders are returned2.
+Similar behavior has been observed on a major fashion e-
+commerce platform, with a major reason for returns being
+the size and ﬁt.
+With high return rates comes the problem of huge reverse
+logistic cost. Since the return policy is lenient, customer re-
+turn the products after using or damaging [3] them to a point
+that does not meet the quality norms of re-selling the prod-
+uct [4]. Products won’t be live during the return period re-
+sulting in lost-sales. The last mile delivery chain is the most
+energy-intensive task which impacts the sustainability of e-
+commerce, both economically and ecologically [5]. Hence,
+returns impact many segments of fashion business such as
+customer experience, supply chain management, call center
+demand, inventory, and customer service. It eats a major
+share of the proﬁt margin of e-tailers.
+Predominantly, the industry is trying to solve this problem
+post-order, i.e once the order is placed. Most of the existing
+literature [6] [7] [8] talks about forecasting returns to solve
+operational issues. Predicting customer return chances in
+advance during browsing or at shopping cart page will em-
+power e-tailers to prevent such orders.
+In this paper, we
+propose a novel deep neural network based approach to pre-
+dict customer’s likelihood of return even before an order
+is placed. To get users’ taste and products’ latent hidden
+features, Matrix Factorization(MF) based BPR [9] model is
+used to detect similar products in a cart. In fashion industry,
+most of the returns are due to size & ﬁt issues3. To capture
+this in our model, we have created user’s sizing vector using
+skip-gram based model [10]. In our network, we have used
+both these vectors along with engineered features. A hybrid
+dual-model approach is proposed to ﬁrst, predict the return
+probability at the cart level, and second, predict at an indi-
+vidual product level. Prediction happens in real-time at the
+cart page, so that preemptive actions can be taken based on
+the return probability value. The possible set of actions are:
+• Personalized Shipping charges
+• Make product non-returnable by giving an additional
+coupon
+• Try & Buy options
+• In case of return related refund, money goes directly
+2https://www.wsj.com/articles/
+rampant-returns-plague-eretailers-1387752786
+3https://www.shopify.com/enterprise/
+ecommerce-returns
+arXiv:1906.12128v1  [cs.LG]  28 Jun 2019
+
+to wallet which can only be used for shopping again
+on the same platform
+• Restricting payment options like Cash on delivery
+• Advance alert for reverse logistics
+• Artiﬁcially show the product as out of stock & prevent
+the user from placing that order [11]
+Most of these action items require the return prediction at
+a cart level whereas for rest it should be at an individual
+product level. The proposed hybrid dual-model serves both
+the scenarios. As shown in Figure 1, the ﬁrst two images on
+the left side demonstrate the personalized delivery charge
+experiment. One has free delivery charge whereas other has
+149 as a delivery charge based on the return probability of
+that cart. In the middle image, all the products are similar
+which can be a reason for high return probability as com-
+pared to the leftmost image where all items are diﬀerent.
+The rightmost image demonstrates the non-returnable ex-
+periment at the product level. For products having a higher
+probability of return, an option of making it non-returnable
+is given to the customer by providing an additional coupon.
+This experiment helped in reducing returns & reverse logis-
+tics. Here, the model works at an individual product level
+instead of cart level.
+The rest of the paper is organized as follows.
+In Section
+2, we brieﬂy discuss the related work.
+We introduce the
+Methodology in Section 3, that comprises of feature creation
+and explanation of hybrid dual-model. In Section 4, Results
+and Analysis are discussed. Then we present Experiment
+results in Section 5 and conclude the paper in Section 6.
+Figure 1:
+First two images from the left demon-
+strate personalized delivery charges for the same
+user having diﬀerent carts. The third image shows
+a non-returnable option by giving a small additional
+coupon for the product having high return proba-
+bility
+2.
+RELATED WORK
+In this section, we have brieﬂy reviewed the existing lit-
+erature on return prediction. In [11] authors used Maha-
+lanobis Feature Extraction to predict product returns in e-
+commerce.
+Here a prediction can only be made once the
+user has placed an order, due to which e-tailer can’t take
+preventive measures to reduce the returns. Also, this is not
+designed for user-product level prediction. In [7], time-series
+methods are used to forecast return volume. In [?], authors
+are trying to predict returns using a weighted hybrid graph
+to represent the rich information in the product purchase
+and return history. [6] talks about forecasting the return
+quantity & time using the historical sales data which is used
+to take inventory management decisions. Predicting accu-
+rately the number of returns won’t be helpful in adopting
+preemptive measures since the prediction is not done during
+the order placement. To address these issues we are propos-
+ing real-time return prediction at cart page even before the
+customer places the order. Our prediction being at a user-
+product level is personalized for all users- at diﬀerent cart
+(basket) level.
+3.
+METHODOLOGY
+Given a user u and current cart C which can contain multiple
+products, our objective is to come up with return probabil-
+ity score denoted by f(u, C) for a user & cart combination.
+This probability score is used to implement the action items
+mentioned in Section 1 to reduce the overall returns. Anal-
+ysis showed that number of similar items in a cart impacts
+this score. Hence, we computed:
+g(Pi, Pj) representing similarity between product Pi and Pj
+Since we don’t have any explicit ratings available for the
+products, the only way to ﬁnd similarity is by using implicit
+signals from user and product interaction graph. For this,
+we’ve used the Matrix Factorization [12] based Bayesian Per-
+sonalized Ranking (BPR) approach.
+Another signiﬁcant cause of returns in fashion industry is
+due to size & ﬁt issues [13]. It’s very diﬃcult to solve this
+problem since most brands have a diﬀerent ﬁtting for the
+same size number. To address this problem we have created
+sizing vectors which are personalized at a user, brand level
+based on their historical data.
+Skip-gram based model is
+used to create sizing latent vectors. Finally, a deep neural
+network model is trained using these embeddings along with
+the engineered features to compute f(u, C).
+We propose a hybrid dual-model approach. First, a deep
+neural network model predicts f(u, C) for the whole cart.
+Second, gradient boosted techniques are used to predict the
+return probability at a product level.
+3.1
+Bayesian Personalized Ranking (Matrix
+Factorization) Embedding
+Being one of the largest players in fashion e-commerce, there
+are approximately 600K products live on our platform at any
+given time. Typically, 20% of the products lead to around
+80% of the revenue, hence it’s very diﬃcult to get signals
+for most of the long-tail products. To solve this problem,
+product embeddings are created using Matrix Factorization
+(MF) approach [14].
+To apply MF, user-product interaction matrix is required.
+Due to the absence of explicit ratings of products, implicit
+signals are generated using features like the number of views,
+clicks, cart, order from the user clickstream data. Implicit
+ratings are calculated by the weighted sum of these signals
+which are learned by training a classiﬁer. This gives user-
+product interaction matrix as shown in Figure 2.
+
+To ﬁnd product embeddings, popular MF based approach-
+BPR is used.
+The algorithm works by transforming the
+user-product interaction matrix into lower dimensional la-
+tent vectors which capture the hidden attributes of the prod-
+ucts. Bayesian Personalized Ranking (BPR) [9] works on
+pairwise ranking. Loss function of BPR:
+−
+X
+(u,i,j)
+ln σ(xuij) + λΘ||Θ||2
+(1)
+where u, i, j are the triplets of product pairs (i, j) and user u
+available in the interactions dataset. It represents user likes
+product i over product j. And, xuij denotes the diﬀerence
+of aﬃnity scores of the user u for product i and product
+j.
+Θ are the model parameters and λΘ is model speciﬁc
+regularization parameter.
+g(Pi, Pj) is computed using BPR, where g(Pi, Pj)
+represents similarity between product Pi and Pj
+Product embeddings for all the products are generated using
+MF-BPR.
+Figure 2: BPR-MF Architecture
+3.2
+Personalized Sizing latent features: Skip-
+gram approach
+Size and ﬁt is one of the biggest reason for returns in fash-
+ion. It’s diﬃcult to address this problem since all brands
+have diﬀerent ﬁt even for the same size number. From a
+customer’s point of view, it’s a major challenge to decide
+the perfect size number for diﬀerent brands.
+To address
+this problem, sizing vectors personalized to each user at a
+brand level are created. From the lifetime clickstream data,
+ﬁrst, the user product interaction matrix is computed. Here
+products are deﬁned in a detailed manner like “Nike-Men-
+Shoes-Sports-10”, where 10 is the size. Along with brand,
+we take category (shoes, jeans, shirts, etc), & size which
+helps in understanding all size related attributes for a prod-
+uct.
+Skip-gram based model [15] is applied on top of the inter-
+action matrix. From this model, the latent features related
+to size are learned. The network consists of the matrix M
+where Mi represents all the carts of a user i sorted by cart
+addition time. Given a sequence Mi1, Mi2, Mi3, ..Min, here
+each Mij ∈P where P is the entire platform catalog and
+Mij is the word representation of the product. The objec-
+tive of the skip-gram model is to maximize the average log
+probability-
+1
+mn
+m
+X
+i=1
+n
+X
+j=1
+X
+−s≤k≤s,k̸=0
+log p(mi,j+k | mi,j)
+(2)
+where s is the hyper-parameter denoting the size of training
+context. Larger s results in higher accuracy as it gets more
+training examples but at the cost of higher training time.
+The basic skip-gram formulation deﬁnes p(mj | mj+k) by
+using softmax function:
+p(mj | mj+k) =
+exp(uj, vj+k)
+P
+k∈M exp(uk, vk)
+(3)
+where u and v are the input and output vector representa-
+tions of mij. For each product cp ∈C, activation of the
+hidden layer form a latent feature vector representation fp.
+All these vectors ui are aggregated to do return prediction
+at cart page.
+Word2Vec [10] is used for the implementation purpose. It
+gives us sizing vectors which explain the user’s body shape
+& ﬁt for diﬀerent brands & products.
+3.3
+Feature Engineering
+To capture the return aﬃnity of user in model, extensive fea-
+ture engineering has been done. These features are broadly
+segregated into three categories:
+1. Product-level features
+• brand, category, product age
+• product level return score for diﬀerent periods of
+time- last month, quarter, half-year, year.
+• n style group as the number of same products
+with diﬀerent colors in a cart.
+• n similar products as the number of similar prod-
+ucts in a cart.
+2. Cart level features
+• cart size, order day (weekday/weekend), order time
+(morning/evening)
+• brand, category, delivery city, platform type
+3. User level features
+• Based on the lifetime data of all users, features
+like return count, revenue, order count, quantity,
+payment mode, purchase frequency, were created
+• Applied clustering techniques at diﬀerent levels
+to design new user features like user persona, en-
+gagement level, discount aﬃnity score, customer
+type, purchase intent
+One hot encoder was used to transform categorical features
+like brand, product category, delivery city, day, platform,
+user clusters. Only important values of the features were
+transformed by using 65th percentile as the threshold of their
+occurrence in the data. This helped in avoiding an explosion
+of features & treating the long-tail/sparseness.
+
+3.4
+Hybrid Dual-Model
+A dual-model approach is proposed to ﬁrst, predict the re-
+turn probability at the cart level, and second, predict at
+an individual product level.
+Since millions of orders are
+placed every week and these orders usually consist of multi-
+ple products, it becomes an onerous task to classify returns
+accurately at an individual product level. To overcome this
+issue, a classiﬁer is ﬁrst trained at a higher level (cart) to
+classify returnable carts. The second classiﬁer is built on the
+carts classiﬁed as returnable by the ﬁrst classiﬁer, which pre-
+dicts return probability at an individual product level. The
+ﬁrst classiﬁer is a fully connected deep neural network model
+(discussed in the next section), and the second one is a gradi-
+ent boosted classiﬁer. The set of optimal hyper-parameters
+were number of trees: 250, max depth: 7, learning rate:
+0.005, metric: [auc, binary logloss], number of leaves: 150.
+3.5
+Deep Neural Network Model
+A fully connected deep neural network is trained using the
+product embeddings from the MF-BPR model, sizing vec-
+tors learned using skip-gram model and engineered features.
+As shown in Figure 3, the input layer consists of four major
+groups of features. Since the model is trained at the cart
+level, an aggregation of product embeddings & sizing vectors
+for all the products contained in that cart is done. Resulting
+vectors serve as input to the network. In this architecture
+there are two hidden layers which uses ReLU as the activa-
+tion function. To perform binary classiﬁcation task in the
+last layer softmax function is used. Output is the probabil-
+ity value representing the likelihood of return. Probability
+values pass through the rule-based threshold logic, in order
+to act upon the action items during live experimentation.
+These thresholds are decided by a combination of business
+logic and precision, recall values. As shown in Figure 6, for
+diﬀerent values of threshold, precision & recall values are dif-
+ferent. Hence, if the business wishes to target a very small
+set of high return probable users with strict actions, the
+threshold will be high resulting in high precision at the cost
+of a low recall. For example in personalized delivery charge
+experiment, return probability value above threshold (0.77)
+were shown delivery charge.
+3.6
+Real-Time Production Architecture
+Real-time preemptive action is the key driver of this algo-
+rithm. Hence, whenever a user lands on the cart page, the
+decision to select the preemptive action should be done in
+less than 70 milliseconds. To achieve this, a sophisticated
+service namely Return Prediction Service (RPS) is designed
+which takes online, oﬄine features to generate Return Prob-
+ability. As shown in Figure 4, the real-time architecture is as
+follows: once a user visits the cart page, the Cart API is trig-
+gered which generates the online features (basis the items in
+the cart) and accumulates the oﬄine features (user activity,
+product catalogue). Here, online features refer to dynamic
+features which are created based on products in his cart,
+example: number of products, number of similar products,
+revenue, discount, etc. Oﬄine features refer to the set of
+features which are pre-computed for all users and products,
+example: user-level features (such as revenue, returned rev-
+enue, number of orders, number of products returned, etc)
+and product-level features (mrp, brand, category, age, etc).
+All these features are then passed onto the RPS which uses
+the Trained Model (Deep Neural Network) to give Return
+Figure 3:
+A fully connected deep neural network
+model
+Probability. Subject to this Return Probability, appropriate
+action is taken by the Decision Engine which is then passed
+back to the Cart API. This real-time architecture empow-
+ers us to predict returns at the cart page before an order is
+placed and take a preemptive action to minimize loss.
+Figure 4: Real-time Architecture
+4.
+RESULTS AND ANALYSIS
+This section demonstrates the results and analysis of the ex-
+periments. First, various data sources used for the modeling
+purpose are discussed. Thereafter some interesting insights
+derived from the analysis of the data are presented. Further,
+the evaluation metrics are discussed. At last, the compari-
+son of diﬀerent models on key evaluation metrics is done.
+4.1
+Data Sources
+Broadly three categories of data sources are used for the
+modeling purpose:
+• Clickstream data: It contains all the user activity like
+clicks, carts, orders
+
+• Product Catalogue: Millions of products are cataloged
+with attributes and details such as color, brand, gen-
+der, category, product age, etc
+• Cart data: This contains all the historical carts/basket
+transactions data
+4.2
+Analysis
+The analysis shows that out of all the returns 4% occur when
+there are some similar products present in the cart. Similar
+product not necessarily means the same product in diﬀerent
+size, color; it can be a similar pattern based on the product’s
+visual attributes. As shown in Figure 1, in the middle image
+all three t-shirts have similar visual attributes like pockets,
+design, pattern etc.
+Figure 5: Reasons for Return
+An order having the same product with diﬀerent colors ac-
+counted for 2% of the total returned orders. Next analysis
+captures reasons for returns in online fashion. When a cus-
+tomer returns a product, the reason for return is asked. Fig-
+ure 5 shows all the major reasons for a return. 53% of total
+returns were due to size and ﬁt related issues. This analysis
+was a major motivation behind creating personalized sizing
+vectors.
+Return rates are highly dependent on the cart size, with
+cart size more than ﬁve products return rates goes to 72%,
+whereas cart with one product has return chances of 9%.
+Return behavior change with the day of the week (week-
+day, week- end), time (morning, evening). Aged inventory
+had an almost double probability of being returned as com-
+pared to newer ones. Historical data showed that the return
+rate was higher than the platform average for some set of
+products.
+These products were 0.16% of the live catalog
+and contributed approx 1.9% returns. The search ranking
+of these products was de-boosted. Further, some of these
+were de-listed from the platform to reduce overall returns.
+4.3
+Evaluation Metrics
+As this is a classic binary classiﬁcation problem, standard
+evaluation metrics are used, namely Precision, Recall, Area
+under the curve (AUC), Receiver operating characteristic
+(ROC) curve. Apart from this, during the model deploy-
+ment in real time, we have used the Precision-Recall curve
+extensively. As shown in Figure 6, Precision-Recall values
+Model
+AUC
+Precision
+Recall
+Baseline
+71.6
+65
+18
+Higher Level Aggregates
+80.1
+69
+32
+BPR based Embedding
+81.9
+69
+34
+Word2Vec based Sizing Vector
+81.9
+71
+34
+Fully Connected Network
+83.2
+74
+34
+Table 1: Model Results
+change for diﬀerent values of threshold. This threshold is
+decided based on the business logic.
+Figure 6: Precision Recall value at diﬀerent thresh-
+old
+If the business wishes to target very high return probable
+products by providing an additional coupon & making it
+non-returnable, the threshold value will be high resulting
+in high precision and low recall. This threshold value may
+diﬀer for diﬀerent experiments. Based on the value of the
+return probability, we have created segments such as High,
+Medium, Low representing users’ return aﬃnity.
+Experi-
+ments were performed segment-wise, resulting in entirely
+diﬀerent A/B tests.
+For Model performance comparison
+AUC, precision and recall were used as shown in table 1.
+Figure 7 depicts the performance of all the models in terms
+of ROC curve.
+Figure 7: Comparison of Model performance using
+ROC, which clearly show that Deep neural network
+based model as a winner
+
+4.4
+Results
+In this section, the results of diﬀerent models are discussed
+in a detailed manner (table 1). A baseline gradient boosted
+classiﬁer created using basic user and product observable
+features resulted in 71.6% AUC. To improve this baseline
+model, extensive feature engineering was performed which
+boosted AUC by 8%. Another 1.8% increment in AUC was
+achieved by using the product embeddings learned using
+BPR. To further improve the precision, personalized sizing
+vectors at the user, brand level were used resulting in a 2%
+increment in precision.
+These sizing vectors were learned
+using the skip-gram word2vec model. Further improvement
+in the AUC was diﬃcult to achieve using the boosted clas-
+siﬁer. Hence, a fully connected deep neural network model
+was trained using aggregated embeddings of product & siz-
+ing along with engineered features as the input layer. This
+model out-performed all previous models with AUC, preci-
+sion increased to 83.2%, 74% respectively. Figure 7 depicts
+the comparison between the ROC curves of all the mod-
+els, with the deep neural network achieving the highest area
+under the curve.
+Some of the most important features turned out to be the
+product return score (product’s lifetime return rate), cart
+size, payment type, user’s lifetime returned quantity, sizing
+vectors, user’s purchase frequency, product price, product
+embeddings. The ﬁrst few features were discussed in Section
+4.2. Apparently, these features turned out to be important
+from the model’s perspective too.
+5.
+EXPERIMENTS
+In this section, the live experiments performed on one of the
+leading fashion platform are discussed. Experiments were
+conducted on three action items from the suggested ones in
+Section 1. First experiment comprised of applying person-
+alized delivery charge which was diﬀerent for all customers
+depending on their respective live cart. The dual model ﬁrst
+predicts the return probability for a cart and then use this
+in a gradient boosted approach to identify the exact number
+of products that will be returned from that cart. Combining
+this result along with the business logic gives the ﬁnal value
+of personalized delivery charge which varies from 0 to 149.
+An A/B test was performed on a live production environ-
+ment for nearly 100K users. The conclusion derived from
+this experiment was that even though the number of orders
+reduced by 1.7% in the test set as compared to the control
+set, the return percentage dropped even by a higher number
+(3%). Further analysis indicated that 90% of churned users
+had a high probability of return.
+The second experiment was to make product non-returnable
+by providing an additional coupon. The product-level model
+gave the return probability of each individual product in the
+cart. If this probability is high, we oﬀer a small nudge of
+additional coupon and make that product non-returnable.
+This compensates for the reverse logistics or possible damage
+costs.
+The result from A/B test showed that 27% of the
+users applied this option in the cart and marked 1.5 products
+(on an average) in their cart as non-returnable. This reduced
+the return rate in the test set by 4% as compared to the
+control set.
+Third, Try & Buy experiment was conducted where the
+users can try out their purchases at the time of delivery,
+keep what they like and return the rest on-the-spot. The
+hypothesis behind conducting this experiment was that it
+will reduce the reverse-logistics cost incurred during a re-
+turn. Adoption of try & buy feature was 40% which reduced
+the return rate in the test set by 3.7% as compared to the
+control set.
+6.
+CONCLUSION
+E-tailers experience return-rate problem leading to increased
+costs and lower proﬁt margins. To solve this, a novel ap-
+proach is proposed in this paper to detect returns and imple-
+ment certain actions items. Depending on the current cart
+conﬁguration of a user, a hybrid dual-model is built using
+a deep neural network to detect returnable carts, products
+in real-time. Experiment results on action items show that
+accurate prediction of returns can lead to a reduction in the
+rate of return. As future work, we plan to apply this model
+on more action items which can further help in reducing the
+overall returns.
+7.
+REFERENCES
+[1] C. Boniﬁeld, C. Cole, and R. L. Schultz, “Product re-
+turns on the internet: A case of mixed signals?” Jour-
+nal of Business Research, vol. 63, no. 9-10, pp. 1058–
+1065, 2010.
+[2] S. Bandyopadhyay and A. Paul, “Equilibrium returns
+policies in the presence of supplier competition,” Mar-
+keting Science, vol. 29, pp. 846–857, 09 2010.
+[3] L. C. Harris, “Fraudulent consumer returns: exploiting
+retailers’ return policies,” European Journal of Market-
+ing, vol. 44, no. 6, pp. 730–747, 2010. [Online]. Avail-
+able: https://doi.org/10.1108/03090561011032694
+[4] J. Chen and P. C. Bell, “The impact of customer returns
+on pricing and order decisions,” European Journal of
+Operational Research, vol. 195, pp. 280–295, 2009.
+[5] J.
+B.
+Edwards,
+A.
+C.
+McKinnon,
+and
+S.
+L.
+Cullinane,
+“Comparative
+analysis
+of
+the
+carbon
+footprints of conventional and online retailing:
+A
+last
+mile
+perspective,”
+International
+Journal
+of
+Physical Distribution & Logistics Management, vol. 40,
+no.
+1/2,
+pp.
+103–123,
+2010.
+[Online].
+Available:
+https://doi.org/10.1108/09600031011018055
+[6] J. Ma and H. M. Kim, “Predictive model selection
+for forecasting product returns,” Journal of Mechanical
+Design, vol. 138, no. 5, p. 054501, 2016.
+[7] B. Toktay, Forecasting product returns. INSEAD, 2001.
+[8] A. Canda, X. Yuan, and F. Wang, “Modeling and fore-
+casting product returns: An industry case study,” in
+2015 IEEE International Conference on Industrial En-
+gineering and Engineering Management (IEEM), Dec
+2015, pp. 871–875.
+[9] S.
+Rendle,
+C.
+Freudenthaler,
+Z.
+Gantner,
+and
+L. Schmidt-Thieme, “Bpr: Bayesian personalized rank-
+ing from implicit feedback,” in Proceedings of the
+twenty-ﬁfth conference on uncertainty in artiﬁcial in-
+telligence.
+AUAI Press, 2009, pp. 452–461.
+
+[10] T. Mikolov, K. Chen, G. Corrado, and J. Dean,
+“Eﬃcient estimation of word representations in vector
+space,”
+CoRR, vol. abs/1301.3781,
+2013. [Online].
+Available: http://arxiv.org/abs/1301.3781
+[11] P. Urbanke, J. Kranz, and L. Kolbe, “Predicting prod-
+uct returns in e-commerce: The contribution of maha-
+lanobis feature extraction,” in ICIS, 2015.
+[12] A. Mnih and R. R. Salakhutdinov, “Probabilistic ma-
+trix factorization,” in Advances in neural information
+processing systems, 2008, pp. 1257–1264.
+[13] S. Arora and D. Warrier, “Decoding fashion contexts
+using word embeddings.”
+[14] P. O. Hoyer, “Non-negative matrix factorization with
+sparseness constraints,” Journal of machine learning
+research, vol. 5, no. Nov, pp. 1457–1469, 2004.
+[15] T. Mikolov, I. Sutskever, K. Chen, G. S. Corrado,
+and J. Dean, “Distributed representations of words and
+phrases and their compositionality,” in NIPS, 2013.

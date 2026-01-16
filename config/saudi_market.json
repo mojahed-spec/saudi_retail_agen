@@ -1,0 +1,59 @@
+{
+  "benchmarks": {
+    "return_rate": {
+      "excellent": 0.10,
+      "average": 0.20,
+      "critical": 0.30,
+      "note": "العبايات فيها نسبة مرتجعات عالية طبيعياً بسبب المقاسات"
+    },
+    "conversion_rate": {
+      "average": 0.025,
+      "target": 0.04
+    }
+  },
+  "seasons_calendar": {
+    "ramadan_rush": {
+      "start_hijri": "08-15",
+      "end_hijri": "09-20",
+      "focus": "عبايات ملونة، جلابيات، استلام فوري للعيد"
+    },
+    "winter_season": {
+      "start_gregorian": "11-01",
+      "end_gregorian": "02-15",
+      "focus": "فروات، أقمشة جوخ، شامواه، مخمل. المناطق الباردة: الشمال، الرياض، أبها"
+    },
+    "national_day": {
+      "date": "09-23",
+      "strategy": "عروض قوية، اللون الأخضر، الشحن المجاني"
+    },
+    "payday_effect": {
+      "government": 27,
+      "private": 1,
+      "advice": "ضاعف ميزانية الإعلان قبل الرواتب بيومين"
+    }
+  },
+  "fabrics_intelligence": {
+    "crepe": {
+      "name": "كريب",
+      "pros": "عملي، لا يحتاج كوي، سواد فاحم",
+      "cons": "قد يكون ثقيلاً في الصيف",
+      "return_risk": "Low"
+    },
+    "linen": {
+      "name": "كتان / لينن",
+      "pros": "بارد، تريند صيفي، ألوانه جميلة",
+      "cons": "يتجعد بسرعة (كرمشة)، يشف أحياناً",
+      "return_risk": "High (Must warn customer about wrinkles)"
+    },
+    "silk": {
+      "name": "حرير مغسول",
+      "pros": "فخم، للمناسبات",
+      "cons": "حساس، يتبقع بالماء",
+      "return_risk": "Medium"
+    }
+  },
+  "logistics_pain_points": {
+    "remote_areas": ["Jizan", "Najran", "Al Jouf"],
+    "cod_warning": "الدفع عند الاستلام في المناطق النائية يرفع نسبة الرفض إلى 40%"
+  }
+}

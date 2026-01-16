@@ -1,0 +1,36 @@
+# --- Core API & Server ---
+fastapi>=0.109.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9    # لمعالجة رفع الملفات
+
+# --- AI & LangChain Ecosystem ---
+openai>=1.12.0
+langchain>=0.1.10
+langchain-core>=0.1.25
+langchain-community>=0.0.20 # ضرورية جداً لـ Document Loaders و FAISS
+langchain-openai>=0.0.6
+langgraph>=0.0.24           # تأكد من الحصول على آخر تحديثات الـ Graph
+tavily-python>=0.3.0        # 🆕 لأداة البحث (Market Research)
+faiss-cpu>=1.7.4            # 🆕 لقاعدة البيانات المتجهة (RAG Memory)
+
+# --- Data Science & Statistics ---
+polars>=0.20.10
+fastexcel>=0.9.1            # محرك سريع لقراءة Excel في Polars
+pandas>=2.2.0               # وسيط لـ Scikit-Learn
+numpy>=1.26.0
+scikit-learn>=1.4.0         # خوارزميات K-Means و RF
+
+# --- Database & Storage (Infrastructure) ---
+sqlalchemy>=2.0.27          # ORM
+aiosqlite>=0.19.0           # محرك SQLite غير متزامن
+aiofiles>=23.2.1            # قراءة الملفات غير متزامنة
+
+# --- Utilities & Configuration ---
+pydantic>=2.6.0
+pydantic-settings>=2.2.0    # 🆕 لإدارة ملف settings.py و .env
+python-dotenv>=1.0.1        # لتحميل المتغيرات البيئية
+pyyaml>=6.0.1               # لقراءة ملف prompts.yaml
+httpx>=0.27.0               # للاتصال الشبكي غير المتزامن (Frontend Requests)
+
+# --- Frontend ---
+chainlit>=1.0.400           # واجهة الشات

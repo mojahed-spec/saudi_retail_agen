@@ -1,0 +1,54 @@
+version: 1
+disable_existing_loggers: false
+
+# 1. التنسيق
+formatters:
+  # للتطوير المحلي (سهل القراءة بالعين)
+  standard:
+    format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    datefmt: "%H:%M:%S"
+  
+  # للإنتاج (JSON للآلة)
+  json:
+    class: src.core.logging_utils.JsonFormatter  # استدعاء الكلاس الذي كتبناه
+
+# 2. المعالجات
+handlers:
+  # أ) شاشة التطوير (ملونة وبسيطة)
+  console_dev:
+    class: logging.StreamHandler
+    level: DEBUG
+    formatter: standard
+    stream: ext://sys.stdout
+
+  # ب) شاشة الإنتاج (JSON + كل التفاصيل)
+  # في الـ Cloud، هذا ما سيتم حفظه في CloudWatch/Datadog
+  console_prod:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: json
+    stream: ext://sys.stdout
+
+# 3. المسجلات
+loggers:
+  root:
+    level: WARNING
+    handlers: [console_dev] # غيرها إلى console_prod عند الرفع للسيرفر
+    propagate: no
+
+  src:
+    level: DEBUG
+    handlers: [console_dev] # غيرها إلى console_prod عند الرفع للسيرفر
+    propagate: no
+    
+  # السيرفر
+  uvicorn:
+    level: INFO
+    handlers: [console_dev]
+    propagate: no
+
+  # كتم صوت المكتبات المزعجة
+  httpcore:
+    level: ERROR
+  httpx:
+    level: ERROR
